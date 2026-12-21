@@ -94,7 +94,7 @@ dl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;font-size:clamp(18px,2vw,24
 
 <!-- 2 -->
 <section class="s two dark" id="s2" style="--bg:var(--navy);--fg:#fff">
- <div class="col"><p class="lead">U studio ulazi takmičar</p><h2>Miloš Milaković, Sremska Mitrovica</h2><p class="lead">Kao mali je hteo da bude pop ili đubretar. Ispalo je nešto treće. Mi nudimo četvrto.</p><button class="go" data-next>Nudite</button></div><div class="spot"></div>
+ <div class="col"><p class="lead">U studio ulazi takmičar</p><h2>Miloš Milaković, Sremska Mitrovica</h2><p class="lead">Kao mali je hteo da bude pop ili đubretar. Ispalo je nešto treće. Mi nudimo četvrto.</p><button class="go" data-next>Šta nudite?</button></div><div class="spot"></div>
 </section>
 
 <!-- 3 -->
@@ -200,7 +200,7 @@ dl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;font-size:clamp(18px,2vw,24
 <section class="s" id="s10" style="--bg:var(--teal)">
  <div class="top"><h2>Dogovor je kratak</h2><div class="spot"></div></div>
  <div class="deal"><div style="background:var(--paper)"><h3>Šta tražimo</h3><ul><li>Vodiš deset epizoda i finale.</li><li>Snimiš glas za Drugog Milaka.</li><li>Rešiš jednu mozgalicu po epizodi, pošteno.</li></ul></div><div style="background:var(--navy);color:#fff"><h3>Šta ne tražimo</h3><ul><li>Da budeš čika Miloš.</li><li>Da čitaš tuđe fore. Pravila igre su napisana, ostalo je tvoje.</li><li>Da se raduješ na komandu.</li></ul></div></div>
- <p class="lead"><b>Termini i honorar: o tome uživo.</b> Kafa je sigurna, ostalo se dogovara.</p>
+ <p class="lead"><b>Termini i honorar: o tome uživo.</b></p>
 </section>
 
 <!-- 11 -->
@@ -257,7 +257,7 @@ o.onclick=()=>{$('say').textContent=lines[pokes++%lines.length];$('say').classLi
 function quiz(id,re,list,cb){$(id).innerHTML=list.map((q,k)=>`<button data-k="${k}"><i>${'ABCD'[k]}</i>${q[0]}</button>`).join('');
  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;[...$(id).children].forEach(c=>c.className='');b.className=list[k][2]?'ok':'bad';$(re).textContent=list[k][1];if(!list[k][2])kick('no');cb?.(k,list[k][2])}}
 quiz('q1','r1',[['Čovek koji viče „Bravo, deco!“','Netačno. Deca su se udaljila.'],['Čovek sa karticama i šarenim sakoom','Netačno. Sako možemo da vratimo do petka.'],['Jedini u studiju koji ne zna odgovor','Tačno. Uživaj u vođstvu dok traje.',1]],(k,ok)=>{if(!done.q1){done.q1=1;point(ok?0:1)}});
-quiz('q11','r11',[['Da.','Tačno. Prvi put bez pomoći. Vidimo se u studiju. Ponesi izgovor.',1],['Da, ali imam pitanja.','Priznajemo. Pitanja primamo uživo, uz kafu.',1],['Zovi roditelja.','Roditelj kaže da si dovoljno star da odlučiš sam. Vraćamo pitanje.'],['Ne.','U redu. Kristal zadržavamo, mesto ostaje slobodno ako se predomisliš.']],(k,ok)=>{
+quiz('q11','r11',[['Da.','Tačno. Prvi put bez pomoći. Vidimo se u studiju. Ponesi izgovor.',1],['Da, ali imam pitanja.','Priznajemo. Pitanja primamo uživo.',1],['Zovi roditelja.','Roditelj kaže da si dovoljno star da odlučiš sam. Vraćamo pitanje.'],['Ne.','U redu. Kristal zadržavamo, mesto ostaje slobodno ako se predomisliš.']],(k,ok)=>{
  yes=!!ok;$('s11').classList.toggle('yes',yes);$('mouth').setAttribute('d',yes?'M70 134Q100 150 130 134':'M70 138Q100 138 130 138');place();tag();if(yes)kick('roll')});
 
 // Razgovori
