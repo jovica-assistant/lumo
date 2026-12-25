@@ -200,8 +200,8 @@ dl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;font-size:clamp(18px,2vw,24
 #ads .top,#ben .top{display:flex;justify-content:space-between;align-items:center;gap:20px}#ads .top>div:first-child,#ben .top>div:first-child{display:grid;gap:8px}
 #ads .spot,#ben .spot{width:clamp(76px,14vh,120px);flex:none;justify-self:auto}
 #ads h2,#ads .lead{color:#fff}#ads .lead{font-weight:700}#ads .lead,#ben .lead{max-width:none}
-#wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
-.tile{position:relative;overflow:hidden;border-radius:20px;height:clamp(98px,14.6vh,150px);padding:14px 16px;outline:3px dashed #ffffff8c;outline-offset:-3px;color:#fff}
+#wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.tile{position:relative;overflow:hidden;border-radius:20px;height:clamp(120px,22vh,200px);padding:14px 16px;outline:3px dashed #ffffff8c;outline-offset:-3px;color:#fff}
 .tile b{display:block;font-size:clamp(18px,1.75vw,23px);font-weight:800;line-height:1.15;position:relative;z-index:1}
 .tile span{display:block;font-size:16px;line-height:1.25;font-weight:600;max-width:74%;margin-top:5px;position:relative;z-index:1;opacity:0}
 .tile svg{position:absolute;width:84px;height:84px;right:-14px;bottom:-16px;opacity:0}
@@ -209,10 +209,10 @@ dl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;font-size:clamp(18px,2vw,24
 .tile.live svg{opacity:1;animation:peek .6s .15s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes flip{from{transform:scale(.8)}}@keyframes peek{from{transform:translate(70px,60px) rotate(120deg)}}
 #ads .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;min-height:62px}#launch{background:var(--navy)}#rads{color:#fff;min-height:0}
-#gifts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px)}#gifts div{border-radius:26px;padding:clamp(18px,2.2vw,32px)}
+#gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}#gifts div{min-height:clamp(120px,25vh,220px);border-radius:26px;padding:clamp(18px,2.2vw,32px)}
 #gifts>div{position:relative;overflow:hidden}.on #gifts>div{animation:in .5s both}.on #gifts>div:nth-child(2){animation-delay:.5s}.on #gifts>div:nth-child(3){animation-delay:1s}.on #gifts>div:nth-child(4){animation-delay:1.7s}
 #gifts h3{margin:0 0 6px;font-size:clamp(23px,2.6vw,34px);font-weight:800;line-height:1.1}#gifts p{font-size:clamp(17px,1.7vw,21px);line-height:1.35}
-@media(max-width:760px){#ads,#ben{align-content:start}#wall{grid-template-columns:1fr 1fr}.tile{height:112px;padding:12px}.tile span{font-size:15px;max-width:82%;line-height:1.2}.tile svg{width:62px;height:62px;right:-16px;bottom:-18px}#gifts{grid-template-columns:1fr}#ads .act{order:-1}#ads .top{order:-2}}
+@media(max-width:760px){#ads,#ben{align-content:start}#wall{grid-template-columns:1fr 1fr}.tile{height:112px;padding:12px}.tile span{font-size:15px;max-width:82%;line-height:1.2}.tile svg{width:62px;height:62px;right:-16px;bottom:-18px}#gifts{grid-template-columns:1fr}#gifts div{min-height:0}#ads .act{order:-1}#ads .top{order:-2}}
 </style>
 <section class="s" id="ads" style="--bg:var(--orange)">
  <div class="top"><div><h2>Ovo će biti svuda</h2><p class="lead">Kviz ne puštamo pa čekamo. Guramo ga na svim kanalima, a na svakom si ti.</p></div><div class="spot"></div></div>
@@ -223,7 +223,7 @@ dl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;font-size:clamp(18px,2vw,24
 <!-- marketing: radi svuda -->
 <section class="s" id="ben" style="--bg:var(--cream)">
  <div class="top"><div><h2>Snimiš jednom. Radi svuda.</h2><p class="lead">Ti snimiš epizodu i odeš kući. Mi se pobrinemo da te sutra opet vide.</p></div><div class="spot"></div></div>
- <div id="gifts"><div style="background:var(--navy);color:#fff"><h3>Cela porodica</h3><p>Tvoja publika te već gleda. Sad će te gledati zajedno sa decom.</p></div><div style="background:var(--teal)"><h3>Velika kampanja</h3><p>Google, YouTube, Instagram, TikTok i mediji. Od prvog dana.</p></div><div style="background:var(--yellow)"><h3>Cela ekipa iza kviza</h3><p>Scenario, produkcija, montaža i marketing.</p></div><div style="background:var(--paper)"><h3>Mediji i gostovanja</h3><p>Portali, podkasti i intervjui uz premijeru.</p></div></div>
+ <div id="gifts"><div style="background:var(--navy);color:#fff"><h3>Cela porodica</h3><p>Uz tvoju publiku, gledaće te i nova: deca i njihovi roditelji.</p></div><div style="background:var(--teal)"><h3>Velika kampanja</h3><p>Google, YouTube, Instagram i TikTok. Od prvog dana.</p></div><div style="background:var(--yellow)"><h3>Cela ekipa iza kviza</h3><p>Scenario, produkcija, montaža i marketing.</p></div></div>
 </section>
 
 <!-- 10 -->
@@ -348,10 +348,10 @@ $('prompt').oninput=()=>{const[,b]=check();$('r9').textContent=b?'Ta reč je zab
 $('send').onclick=()=>{const[t,b]=check();if(b){$('r9').textContent='Mašina odbija. Zabranjena reč je još tu.';kick('no');return}if(t.split(/\s+/).length<3){$('r9').textContent='Mašina traži bar tri reči. I ona ima standarde.';return}clearInterval(clk);clk=1;$('r9').textContent='Mašina je razumela. Kaže da bi prihvatila.';if(!done.q9){done.q9=1;point(0)}};
 
 // Marketing: na klik Milak iskoci na svim kanalima
-const T='var(--teal)',C='var(--cream)',N='var(--navy)',chan=[['Google pretraga','Traže mozgalice, nađu tebe.',C],['YouTube reklame','Pre videa koji čekaju.',N],['TikTok','Kratko, jer žure.',T],['Instagram','Klipovi iz svake epizode.',C],['PR i mediji','Intervjui i portali.',T],['Facebook','Tu su roditelji.',C],['YouTube kanal','Epizode u celosti.',N],['Podkasti','Gostuješ i braniš kviz.',T],['Remarketing','Ko te vidi, videće te opet.',N],['Baneri','Dok čitaju nešto ozbiljno.',T],['Publika protiv Milaka','Igraju i kad kviza nema.',C],['LUMO sajt','Sve reklame vode ovde.',N]];
+const T='var(--teal)',C='var(--cream)',N='var(--navy)',chan=[['Google pretraga','Traže mozgalice, nađu tebe.',C],['YouTube reklame','Pre videa koji čekaju.',N],['TikTok','Kratko, jer žure.',T],['Instagram','Klipovi iz svake epizode.',C],['Facebook','Tu su roditelji.',N],['YouTube kanal','Epizode u celosti.',T],['Remarketing','Ko te vidi, videće te opet.',C],['Baneri','Dok čitaju nešto ozbiljno.',N],['Publika protiv Milaka','Igraju i kad kviza nema.',T],['LUMO sajt','Sve reklame vode ovde.',C]];
 const face=()=>{const c=o.querySelector(':scope>svg').cloneNode(true);c.querySelectorAll('#pup,#lid,#mouth').forEach(e=>e.removeAttribute('id'));return c};
 $('wall').innerHTML=chan.map(([a,b,c])=>`<div class="tile${c===N?' n':''}" style="--t:${c}"><b>${a}</b><span>${b}</span></div>`).join('');[...$('wall').children].forEach(t=>t.append(face()));
-let live=0;$('launch').onclick=()=>{const w=[...$('wall').children],ord=[1,6,3,8,0,11,5,10,2,9,4,7];if(live){return}live=1;$('launch').style.display='none';kick('roll');
+let live=0;$('launch').onclick=()=>{const w=[...$('wall').children],ord=[1,5,3,7,0,9,4,8,2,6];if(live){return}live=1;$('launch').style.display='none';kick('roll');
  ord.forEach((k,n)=>setTimeout(()=>{w[k].classList.add('live');$('rads').textContent=`Kanala: ${n+1}`},calm?0:200+n*Math.max(110,330-n*24)));
  setTimeout(()=>{$('rads').textContent='Ako te neko nije video, verovatno spava.';kick('no')},calm?0:3400)};
 
