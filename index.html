@@ -194,6 +194,38 @@ dl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;font-size:clamp(18px,2vw,24
  <div class="col"><p class="lead">AI finale, tvoja verzija</p><h2>Objasni mašini ovaj posao u jednoj rečenici</h2><div class="ban" id="ban"></div><textarea id="prompt" aria-label="Tvoja rečenica" placeholder="Odrasla osoba koja…"></textarea><div class="send"><button class="go" id="send">Pošalji mašini</button><span id="clock">60</span></div><p class="re" id="r9" aria-live="polite"></p></div><div class="spot"></div>
 </section>
 
+<!-- marketing: svuda -->
+<style>
+#ads,#ben{align-content:safe center;grid-auto-rows:max-content;gap:clamp(12px,2.2vh,22px);overflow-x:hidden}
+#ads .top,#ben .top{display:flex;justify-content:space-between;align-items:center;gap:20px}#ads .top>div:first-child,#ben .top>div:first-child{display:grid;gap:8px}
+#ads .spot,#ben .spot{width:clamp(76px,14vh,120px);flex:none;justify-self:auto}
+#ads h2,#ads .lead{color:#fff}#ads .lead{font-weight:700}#ads .lead,#ben .lead{max-width:none}
+#wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.tile{position:relative;overflow:hidden;border-radius:20px;height:clamp(98px,14.6vh,150px);padding:14px 16px;outline:3px dashed #ffffff8c;outline-offset:-3px;color:#fff}
+.tile b{display:block;font-size:clamp(18px,1.75vw,23px);font-weight:800;line-height:1.15;position:relative;z-index:1}
+.tile span{display:block;font-size:16px;line-height:1.25;font-weight:600;max-width:74%;margin-top:5px;position:relative;z-index:1;opacity:0}
+.tile svg{position:absolute;width:84px;height:84px;right:-14px;bottom:-16px;opacity:0}
+.tile.live{background:var(--t);color:var(--navy);outline:0;animation:flip .5s cubic-bezier(.3,1.6,.5,1)}.tile.live.n{color:#fff}.tile.live span{opacity:1;transition:opacity .4s .25s}
+.tile.live svg{opacity:1;animation:peek .6s .15s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes flip{from{transform:scale(.8)}}@keyframes peek{from{transform:translate(70px,60px) rotate(120deg)}}
+#ads .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;min-height:62px}#launch{background:var(--navy)}#rads{color:#fff;min-height:0}
+#gifts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px)}#gifts div{border-radius:26px;padding:clamp(18px,2.2vw,32px)}
+#gifts>div{position:relative;overflow:hidden}.on #gifts>div{animation:in .5s both}.on #gifts>div:nth-child(2){animation-delay:.5s}.on #gifts>div:nth-child(3){animation-delay:1s}.on #gifts>div:nth-child(4){animation-delay:1.7s}
+#gifts h3{margin:0 0 6px;font-size:clamp(23px,2.6vw,34px);font-weight:800;line-height:1.1}#gifts p{font-size:clamp(17px,1.7vw,21px);line-height:1.35}
+@media(max-width:760px){#ads,#ben{align-content:start}#wall{grid-template-columns:1fr 1fr}.tile{height:112px;padding:12px}.tile span{font-size:15px;max-width:82%;line-height:1.2}.tile svg{width:62px;height:62px;right:-16px;bottom:-18px}#gifts{grid-template-columns:1fr}#ads .act{order:-1}#ads .top{order:-2}}
+</style>
+<section class="s" id="ads" style="--bg:var(--orange)">
+ <div class="top"><div><h2>Ovo će biti svuda</h2><p class="lead">Kviz ne puštamo pa čekamo. Guramo ga na svim kanalima, a na svakom si ti.</p></div><div class="spot"></div></div>
+ <div id="wall"></div>
+ <div class="act"><button class="go" id="launch">Pusti kampanju</button><p class="re" id="rads" aria-live="polite"></p></div>
+</section>
+
+<!-- marketing: radi svuda -->
+<section class="s" id="ben" style="--bg:var(--cream)">
+ <div class="top"><div><h2>Snimiš jednom. Radi svuda.</h2><p class="lead">Ti snimiš epizodu i odeš kući. Mi se pobrinemo da te sutra opet vide.</p></div><div class="spot"></div></div>
+ <div id="gifts"><div style="background:var(--navy);color:#fff"><h3>Cela porodica</h3><p>Tvoja publika te već gleda. Sad će te gledati zajedno sa decom.</p></div><div style="background:var(--teal)"><h3>Velika kampanja</h3><p>Google, YouTube, Instagram, TikTok i mediji. Od prvog dana.</p></div><div style="background:var(--yellow)"><h3>Cela ekipa iza kviza</h3><p>Scenario, produkcija, montaža i marketing.</p></div><div style="background:var(--paper)"><h3>Mediji i gostovanja</h3><p>Portali, podkasti i intervjui uz premijeru.</p></div></div>
+</section>
+
 <!-- 10 -->
 <style>
 #s10{align-content:safe center;gap:clamp(14px,3vh,30px)}
@@ -233,8 +265,8 @@ all('svg.L').forEach(e=>e.innerHTML=L);all('svg.U').forEach(e=>e.innerHTML=U);al
 // tirkizno U na tirkiznoj podlozi postaje krem
 document.querySelector('#s3 svg.U path').setAttribute('fill','#EEE7D5');
 
-const secs=all('.s'),o=$('o'),m=$('m');let i=0,sc=[0,0],done={},timers=[],pokes=0,yes=false;
-const box=()=>{const e=i===10&&!yes?$('wait'):i===10?$('slot'):secs[i].querySelector('.spot'),a=e.getBoundingClientRect(),b=m.getBoundingClientRect();return[a.left-b.left,a.top-b.top,Math.min(a.width,a.height)||a.width,a.width,a.height]};
+const secs=all('.s'),o=$('o'),m=$('m');const END=secs.length-1;let i=0,sc=[0,0],done={},timers=[],pokes=0,yes=false;
+const box=()=>{const e=i===END&&!yes?$('wait'):i===END?$('slot'):secs[i].querySelector('.spot'),a=e.getBoundingClientRect(),b=m.getBoundingClientRect();return[a.left-b.left,a.top-b.top,Math.min(a.width,a.height)||a.width,a.width,a.height]};
 function place(jump){const[x,y,s,w,h]=box();if(jump)o.style.transition='none';Object.assign(o.style,{left:x+(w-s)/2+'px',top:y+(h-s)/2+'px',width:s+'px',height:s+'px'});if(jump){o.offsetWidth;o.style.transition=''}}
 function kick(c){if(calm)return;o.classList.remove('roll','no');o.offsetWidth;o.classList.add(c)}
 function point(k){sc[k]++;const e=$(k?'sp':'sm');e.textContent=sc[k];e.classList.remove('hit');e.offsetWidth;e.classList.add('hit')}
@@ -258,12 +290,12 @@ function show(n){
  s.scrollTop=0;s.classList.add('on','wipe');place();kick('roll');setTimeout(()=>prev.classList.remove('old'),800);
  if(i===5)scene(cur);bar();tag();if(prev.id==='s11'){finale(yes?-1:2);$('score').classList.remove('win');count(sc[0],300);if(!yes)$('mouth').setAttribute('d','M70 138Q100 138 130 138')}
 }
-function bar(){$('back').disabled=!i;$('next').style.visibility=i===10?'hidden':'';$('dots').innerHTML=secs.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('');$('dots').setAttribute('aria-label',`Ekran ${i+1} od ${secs.length}`)}
+function bar(){$('back').disabled=!i;$('next').style.visibility=i===END?'hidden':'';$('dots').innerHTML=secs.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('');$('dots').setAttribute('aria-label',`Ekran ${i+1} od ${secs.length}`)}
 $('back').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);all('[data-next]').forEach(b=>b.onclick=()=>show(i+1));
 addEventListener('keydown',e=>{if(e.target.id==='prompt')return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
 const ro=new ResizeObserver(()=>place(true));ro.observe(m);secs.forEach(s=>s.addEventListener('scroll',()=>place(true)));document.fonts?.ready.then(()=>place(true));
 addEventListener('pointermove',e=>{const r=o.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height*.42,e.clientX-r.left-r.width/2);$('pup').setAttribute('transform',`translate(${Math.cos(a)*9} ${Math.sin(a)*6})`)});
-function tag(){$('tag').className=i===0?'on':i===1?'on pale':i===10&&yes?'on r':''}
+function tag(){$('tag').className=i===0?'on':i===1?'on pale':i===END&&yes?'on r':''}
 const lines=['Prisutan.','Radim.','Ovo ulazi u zapisnik.','Imate li zakazano?','Ne diraj voditelja.'];
 o.onclick=()=>{$('say').textContent=lines[pokes++%lines.length];$('say').classList.add('on');kick('no');setTimeout(()=>$('say').classList.remove('on'),1500)};
 
@@ -314,6 +346,14 @@ const cyr={а:'a',б:'b',в:'v',г:'g',д:'d',ђ:'dj',е:'e',ж:'z',з:'z',и:'i
 function check(){const t=$('prompt').value.toLowerCase().replace(/[а-џ]/g,c=>cyr[c]??c).normalize('NFD').replace(/[\u0300-\u036f]/g,''),h=bans.map(b=>b[1].test(t));[...$('ban').querySelectorAll('span')].forEach((e,k)=>e.className=h[k]?'hot':'');return[t.trim(),h.some(Boolean)]}
 $('prompt').oninput=()=>{const[,b]=check();$('r9').textContent=b?'Ta reč je zabranjena. Deca ovo rade za 60 sekundi.':'';if(!clk){let n=60;clk=setInterval(()=>{$('clock').textContent=--n;if(n<=0){clearInterval(clk);$('clock').textContent='Vreme je isteklo. Pravićemo se da nije.';$('clock').style.fontSize='18px'}},1000)}};
 $('send').onclick=()=>{const[t,b]=check();if(b){$('r9').textContent='Mašina odbija. Zabranjena reč je još tu.';kick('no');return}if(t.split(/\s+/).length<3){$('r9').textContent='Mašina traži bar tri reči. I ona ima standarde.';return}clearInterval(clk);clk=1;$('r9').textContent='Mašina je razumela. Kaže da bi prihvatila.';if(!done.q9){done.q9=1;point(0)}};
+
+// Marketing: na klik Milak iskoci na svim kanalima
+const T='var(--teal)',C='var(--cream)',N='var(--navy)',chan=[['Google pretraga','Traže mozgalice, nađu tebe.',C],['YouTube reklame','Pre videa koji čekaju.',N],['TikTok','Kratko, jer žure.',T],['Instagram','Klipovi iz svake epizode.',C],['PR i mediji','Intervjui i portali.',T],['Facebook','Tu su roditelji.',C],['YouTube kanal','Epizode u celosti.',N],['Podkasti','Gostuješ i braniš kviz.',T],['Remarketing','Ko te vidi, videće te opet.',N],['Baneri','Dok čitaju nešto ozbiljno.',T],['Publika protiv Milaka','Igraju i kad kviza nema.',C],['LUMO sajt','Sve reklame vode ovde.',N]];
+const face=()=>{const c=o.querySelector(':scope>svg').cloneNode(true);c.querySelectorAll('#pup,#lid,#mouth').forEach(e=>e.removeAttribute('id'));return c};
+$('wall').innerHTML=chan.map(([a,b,c])=>`<div class="tile${c===N?' n':''}" style="--t:${c}"><b>${a}</b><span>${b}</span></div>`).join('');[...$('wall').children].forEach(t=>t.append(face()));
+let live=0;$('launch').onclick=()=>{const w=[...$('wall').children],ord=[1,6,3,8,0,11,5,10,2,9,4,7];if(live){return}live=1;$('launch').style.display='none';kick('roll');
+ ord.forEach((k,n)=>setTimeout(()=>{w[k].classList.add('live');$('rads').textContent=`Kanala: ${n+1}`},calm?0:200+n*Math.max(110,330-n*24)));
+ setTimeout(()=>{$('rads').textContent='Ako te neko nije video, verovatno spava.';kick('no')},calm?0:3400)};
 
 bar();place(true);
 }
